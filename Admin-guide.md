@@ -1,12 +1,10 @@
-# Admin guide
-
-## Inloggning och auth
+# Inloggning och auth
 
 - Öppna `http://localhost:3000/admin-ui`
 - Ange admin-token (från `ADMIN_API_KEY` i `.env`)
 - Alla `/admin/*`-endpoints kräver `Authorization: Bearer <token>`
 
-## Vad admin kan göra
+# Vad admin kan göra
 
 - Hantera tasks (skapa, uppdatera, sortera, ta bort)
 - Hantera systemprompter, task-prompter och versioner
@@ -18,9 +16,9 @@
 - Exportera/importera backup
 - Hämta health snapshot för summarize-systemet
 
-## Viktiga admin-endpoints
+# Viktiga admin-endpoints
 
-### Tasks
+## Tasks
 
 - `GET /admin/tasks`
 - `POST /admin/tasks`
@@ -28,7 +26,7 @@
 - `PUT /admin/tasks/:taskKey`
 - `DELETE /admin/tasks/:taskKey`
 
-### Prompter
+## Prompter
 
 - `GET /admin/prompts`
 - `GET /admin/prompts/:name`
@@ -37,7 +35,7 @@
 - `POST /admin/prompts/:name/activate/:version`
 - `PUT /admin/task-prompts/:taskKey`
 
-### Konfiguration
+## Konfiguration
 
 - `GET /admin/config`
 - `PUT /admin/config/global`
@@ -45,7 +43,7 @@
 - `PUT /admin/runtime-settings`
 - `PUT /admin/providers/gemini`
 
-### Övrigt
+## Övrigt
 
 - `GET /admin/target-audience-catalog`
 - `PUT /admin/target-audience-catalog`
@@ -59,14 +57,15 @@
 - `POST /admin/backup`
 - `GET /admin/ops/summarize-health`
 
-## Audit-logg
+# Audit-logg
 
 Adminförändringar loggas i tabellen `audit_log`.
 
-## Rekommenderad arbetsordning
+# Rekommenderad arbetsordning
 
 1. Sätt stark `ADMIN_API_KEY`
 2. Ta backup direkt
 3. Justera prompter/tasks i små steg
 4. Bekräfta resultat via testtexter
 5. Dokumentera ändringar i changelog/wiki
+

@@ -1,4 +1,4 @@
-## Princip
+# Princip
 
 Konfiguration kommer från flera lager:
 
@@ -6,7 +6,7 @@ Konfiguration kommer från flera lager:
 2. default-config JSON (`config/default-config.json`)
 3. DB-lagrad konfiguration (global/provider/prompter/runtime)
 
-## Kritiska env-värden
+# Kritiska env-värden
 
 - `GEMINI_API_KEY` (krävs för Gemini)
 - `GEMINI_QE_API_KEY` (kan vara separat för quality-eval)
@@ -14,7 +14,7 @@ Konfiguration kommer från flera lager:
 - `CONFIG_MASTER_KEY` (krävs för krypterade secrets)
 - `DATABASE_URL` (Postgres)
 
-## Vanliga prestanda-/stabilitetsvärden
+# Vanliga prestanda-/stabilitetsvärden
 
 - `SUMMARIZE_MAX_CONCURRENT_JOBS`
 - `SUMMARIZE_MAX_QUEUE_SIZE`
@@ -24,7 +24,7 @@ Konfiguration kommer från flera lager:
 - `API_RATE_LIMIT_*`
 - `MAX_TEXT_CHUNKS`
 
-## Redis (valfritt men viktigt i multi-instance)
+# Redis (valfritt men viktigt i multi-instance)
 
 - `RATE_LIMIT_REDIS_URL`
 - `SUMMARIZE_QUEUE_REDIS_URL`
@@ -33,7 +33,7 @@ Konfiguration kommer från flera lager:
 Om Redis saknas kör systemet lokalt/in-process, men delad koordinering mellan
 flera instanser uteblir.
 
-## Runtime settings i DB
+# Runtime settings i DB
 
 Runtime settings lagras i `global_config.runtime_settings` och kan uppdateras
 via admin endpoint:
@@ -51,12 +51,13 @@ Exempel på runtime-domäner i koden:
 - `easyToReadLayout`
 - `easyToReadWorkflow`
 
-## Default-config bootstrap
+# Default-config bootstrap
 
 Vid tom databas kan appen applicera default-data från
 `config/default-config.json` under startup.
 
-## Tips
+# Tips
 
 - Håll `.env` och runtime settings synkade med faktisk driftmiljö.
 - Spara alltid backup innan stora konfigurationsförändringar.
+

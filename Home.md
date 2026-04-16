@@ -32,3 +32,4 @@ promptar, målgruppsanpassning och kvalitetskontroll.
 - AI-pipeline: `src/config/ai/summarize-handler.ts`
 - Datamodell: `prisma/schema.prisma`
 - Docker: `Dockerfile`, `docker-compose.yml`
+

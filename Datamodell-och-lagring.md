@@ -1,13 +1,11 @@
-# Datamodell och lagring
-
-## Översikt
+# Översikt
 
 Systemet använder PostgreSQL med en mix av:
 
 - Prisma-modeller (majoriteten)
 - Raw SQL för tabellen `text_quality_control`
 
-## Prisma-modeller
+# Prisma-modeller
 
 Definieras i `prisma/schema.prisma`:
 
@@ -21,7 +19,7 @@ Definieras i `prisma/schema.prisma`:
 
 Migration: `prisma/migrations/0001_init/migration.sql`
 
-## Särskild tabell: text_quality_control
+# Särskild tabell: text_quality_control
 
 Tabellen `text_quality_control` hanteras utanför Prisma-migrationerna via
 startup-logik i:
@@ -32,19 +30,20 @@ startup-logik i:
 Detta är viktigt driftmässigt: schema för denna tabell syns inte i
 `schema.prisma`.
 
-## Konfigdata i databasen
+# Konfigdata i databasen
 
 - Aktiva prompter/versioner lagras i `prompt_templates`
 - Runtime settings lagras i `global_config.runtime_settings`
 - Målgruppskatalog lagras under runtime settings
 - Krypterade hemligheter lagras i `secrets`
 
-## Bootstrap och default-data
+# Bootstrap och default-data
 
 Vid tom databas kan appen skapa grunddata från `config/default-config.json`
 genom `applyDefaultConfigIfDatabaseEmpty(...)`.
 
-## Praktiska rekommendationer
+# Praktiska rekommendationer
 
 - Ta regelbunden backup via admin API innan stora ändringar.
 - Håll extra koll på beroendet mellan task-definitioner och task-prompter.
+
