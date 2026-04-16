@@ -1,6 +1,4 @@
-# Drift och driftsättning
-
-## Rekommenderad lokal drift
+# Rekommenderad lokal drift
 
 Docker Compose är standard för lokal körning:
 
@@ -13,7 +11,7 @@ Filer:
 - `Dockerfile`
 - `docker/entrypoint.sh`
 
-## Startflöde i container
+# Startflöde i container
 
 `entrypoint.sh` gör i huvudsak:
 
@@ -22,12 +20,12 @@ Filer:
 3. kör `prisma migrate deploy`
 4. startar appen
 
-## Health
+# Health
 
 - App-endpoint: `GET /health`
 - Docker healthcheck i `Dockerfile` anropar health-endpoint
 
-## Kö och kapacitet
+# Kö och kapacitet
 
 Summarize-jobb begränsas av:
 
@@ -37,13 +35,14 @@ Summarize-jobb begränsas av:
 
 Fil: `src/services/summarize/summarize-queue.ts`
 
-## Loggning och observability
+# Loggning och observability
 
 - Strukturerad loggning finns i koden
 - Ingen full observability-stack (ex. Prometheus/Grafana) ingår i repo
 
-## Produktionsnoteringar
+# Produktionsnoteringar
 
 - CORS är i nuläget satt för localhost-origin i kod.
 - Multi-instance bör använda Redis för jämnare rate-limit-/köbeteende.
 - Validera SSL-läge för Postgres med `DATABASE_SSL_MODE`.
+
