@@ -1,4 +1,4 @@
-# Vad projektet är
+# Textverktyget
 
 Textverktyget är ett webbverktyg som bearbetar text med fördefinierade
 promptar, målgruppsanpassning och kvalitetskontroll.
