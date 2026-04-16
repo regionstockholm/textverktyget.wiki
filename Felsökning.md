@@ -1,5 +1,3 @@
-# Felsökning
-
 ## Appen startar inte
 
 Kontrollera:
