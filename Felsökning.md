@@ -1,4 +1,4 @@
-## Appen startar inte
+# Appen startar inte
 
 Kontrollera:
 
@@ -7,7 +7,7 @@ Kontrollera:
 - `DATABASE_URL` i `.env`
 - containerloggar: `docker compose logs -f app`
 
-## Databasfel vid startup
+# Databasfel vid startup
 
 Möjliga orsaker:
 
@@ -21,7 +21,7 @@ Möjliga orsaker:
 2. starta om: `docker compose up -d --build`
 3. kontrollera loggar
 
-## 401 mot admin API
+# 401 mot admin API
 
 Kontrollera:
 
@@ -29,7 +29,7 @@ Kontrollera:
 - att klienten skickar `Authorization: Bearer <token>`
 - att token inte har extra mellanslag
 
-## 503 Service busy vid summarize
+# 503 Service busy vid summarize
 
 Orsak:
 
@@ -42,7 +42,7 @@ Orsak:
 - minska belastning
 - justera queue/runtime settings
 
-## URL-fetch misslyckas
+# URL-fetch misslyckas
 
 Vanliga orsaker:
 
@@ -55,7 +55,7 @@ Vanliga orsaker:
 - testa annan URL
 - verifiera att URL är publik och tillgänglig
 
-## Upload misslyckas
+# Upload misslyckas
 
 Kontrollera:
 
@@ -63,7 +63,7 @@ Kontrollera:
 - runtime upload limits
 - att text faktiskt kan extraheras ur dokumentet
 
-## Legacy endpoint-varning
+# Legacy endpoint-varning
 
 `GET /api/content` refererar till en filväg som kan saknas i repo.
 Behandla endpointen som legacy tills den verifierats/uppdaterats.
