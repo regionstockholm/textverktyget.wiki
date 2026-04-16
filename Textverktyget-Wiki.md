@@ -1,11 +1,9 @@
-# Textverktyget Wiki
-
-## Vad projektet är
+# Vad projektet är
 
 Textverktyget är ett webbverktyg som bearbetar text med fördefinierade
 promptar, målgruppsanpassning och kvalitetskontroll.
 
-## Läsordning (rekommenderad)
+# Läsordning (rekommenderad)
 
 1. [Kom igång](Kom-igång)
 2. [Hur applikationen fungerar](Hur-applikationen-fungerar)
@@ -19,7 +17,7 @@ promptar, målgruppsanpassning och kvalitetskontroll.
 10. [Felsökning](Felsökning)
 11. [Kända begränsningar och roadmap](Kända-begränsningar-och-roadmap)
 
-## Snabbfakta
+# Snabbfakta
 
 - Backend: Node.js + TypeScript + Express
 - Frontend: statisk HTML/CSS + bundlad klientkod
@@ -27,7 +25,7 @@ promptar, målgruppsanpassning och kvalitetskontroll.
 - Databas: PostgreSQL (Prisma + viss raw SQL)
 - Drift lokalt: Docker Compose
 
-## Källor i repo
+# Källor i repo
 
 - App-start: `src/server.ts`, `src/server/startup.ts`
 - Rutter: `src/routes/`
