@@ -1,36 +1,65 @@
-# Förutsättningar
+# Kom igång
 
-- Docker installerat och startat
-- Gemini API-nyckel
-- Projektkatalog lokalt
+Den fullständiga steg-för-steg-guiden för dig som inte är van vid GitHub eller
+Docker finns i [README](https://github.com/regionstockholm/textverktyget#kom-igång-på-din-dator).
+Den här sidan sammanfattar starten och vad du bör kontrollera efteråt.
 
-# Snabbstart
+## Det här behöver du
 
-1. Byt namn på filen `dotenv` till `.env`.
-2. Fyll i `GEMINI_API_KEY` och `GEMINI_QE_API_KEY` i `.env`.
-3. Starta: `docker compose up -d --build`
-4. Öppna appen: `http://localhost:3000`
-5. Öppna admin UI: `http://localhost:3000/admin-ui`
+- Docker med Compose. På en vanlig dator är Docker Desktop den enklaste vägen.
+- Projektfilerna, till exempel via **Code → Download ZIP** på GitHub.
+- En API-nyckel till vald AI-tjänst, eller tillgång till en lokal modellserver.
 
-# Viktiga standardvärden
+Git, Node.js och PostgreSQL behöver inte installeras separat för Docker-vägen.
+Grundkonfigurationen använder Gemini. Andra AI-tjänster väljs i adminpanelen
+när deras anslutningsuppgifter har lagts till i `.env`.
 
-- Admin API-nyckel i exempelmiljö: `ADMIN_API_KEY=admin`
-- App-port: `3000`
-- Postgres i Docker: `postgresql://textverktyg:textverktyg@postgres:5432/textverktyg`
+## Starta lokalt
 
-# Vanliga driftkommandon
+1. Packa upp projektet och öppna en terminal i mappen med `docker-compose.yml`.
+2. Starta Docker och kontrollera `docker compose version`.
+3. Kopiera mallen med `cp dotenv .env`.
+4. Fyll i `GEMINI_API_KEY` samt separata slumpmässiga värden för
+   `ADMIN_API_KEY`, `CONFIG_MASTER_KEY` och `POSTGRES_PASSWORD`.
+5. Behåll `USER_LOGIN_ENABLED=false` och `CLOUDFLARE_ENABLED=false` för vanlig
+   lokal drift. Låt `DATABASE_URL` vara tom; Compose sätter den åt appen.
+6. Kör `docker compose up -d --build`.
+7. Kontrollera `docker compose ps` och öppna `http://localhost:3000`.
 
-- Starta om utan rebuild: `docker compose up -d`
-- Stoppa: `docker compose down`
-- Hård ominstallation: `docker compose down -v && docker compose build --no-cache && docker compose up -d`
+Generera ett nytt hemligt värde för varje inställning genom att köra detta
+kommando en gång per värde:
 
-# Verifiering
+```sh
+docker run --rm node:22-slim node -e "console.log(require('node:crypto').randomBytes(48).toString('hex'))"
+```
 
-- Kontrollera containers: `docker compose ps`
-- Kontrollera health endpoint: `http://localhost:3000/health`
+Det kräver bara Docker. Spara resultaten i `.env`, inte i dokumentation eller Git.
+Det finns ingen standardnyckel för admin. Använd inte värdet `admin`.
 
-# Relaterat
+## Kontrollera första installationen
 
-- [Konfiguration, miljö och runtime](Konfiguration-miljö-och-runtime)
-- [Felsökning](Felsökning)
+- `http://localhost:3000/health` ska svara med HTTP 200, även med `LOCAL_DEV=true`.
+- `http://localhost:3000/admin-ui` ska först visa inloggning med adminnyckel.
+- Prova en kort text utan känsliga uppgifter.
+- Kontrollera AI-valet och testa anslutningen i adminpanelen.
+- Anpassa avsändare och målgrupper; medföljande innehåll utgår från Region Stockholm.
+- Hämta en konfigurationsbackup när dina grundinställningar är klara.
 
+AI-granskning ersätter inte egen kontroll. Text som skickas för bearbetning
+loggas även när verktyget körs på din egen dator.
+
+## Nästa gång
+
+| Åtgärd | Kommando i projektmappen |
+| --- | --- |
+| Starta | `docker compose up -d` |
+| Stoppa utan att radera data | `docker compose down` |
+| Visa status | `docker compose ps` |
+| Visa senaste app-loggar | `docker compose logs --tail=100 app` |
+| Läs in ändrad appmiljö | `docker compose up -d --force-recreate app` |
+
+**Använd inte `docker compose down -v` för att lösa startproblem.** Det raderar
+datavolymerna. Se [Felsökning](Felsökning) i stället.
+
+Vill du ändra port, köra på server eller dela verktyget? Fortsätt till
+[Drift och driftsättning](Drift-och-driftsättning).

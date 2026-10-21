@@ -1,35 +1,42 @@
 # Textverktyget
 
-Textverktyget är ett webbverktyg som bearbetar text med fördefinierade
-promptar, målgruppsanpassning och kvalitetskontroll.
+Textverktyget är ett webbverktyg för att bearbeta texter med sparade
+AI-instruktioner. Du väljer en uppgift, lämnar ett underlag och kontrollerar
+resultatet. Administratören kan anpassa skrivregler, avsändare och målgrupper.
 
-# Läsordning (rekommenderad)
+## Välj det du behöver hjälp med
 
-1. [Kom igång](Kom-igång)
-2. [Hur applikationen fungerar](Hur-applikationen-fungerar)
-3. [Admin guide](Admin-guide)
-4. [Konfiguration](Konfiguration-miljö-och-runtime)
-5. [API referens](API-referens)
-6. [Datamodell och lagring](Datamodell-och-lagring)
-7. [Säkerhet](Säkerhet)
-8. [Drift och driftsättning](Drift-och-driftsättning)
-9. [Testning och kvalitet](Testning-och-kvalitet)
-10. [Felsökning](Felsökning)
-11. [Kända begränsningar och roadmap](Kända-begränsningar-och-roadmap)
+| Du vill | Börja här |
+| --- | --- |
+| Installera på din dator | [Kom igång](Kom-igång) och [README](https://github.com/regionstockholm/textverktyget#kom-igång-på-din-dator) |
+| Förstå textbearbetningen | [Hur applikationen fungerar](Hur-applikationen-fungerar) |
+| Anpassa verktyget för din verksamhet | [Admin-guide](Admin-guide) |
+| Välja AI-tjänst, modell eller lokala modeller | [Konfiguration, miljö och runtime](Konfiguration,-miljö-och-runtime) |
+| Köra på server eller dela med andra | [Drift och driftsättning](Drift-och-driftsättning) |
+| Förstå vad som sparas | [Datamodell och lagring](Datamodell-och-lagring) |
+| Bedöma åtkomst och informationssäkerhet | [Säkerhet](Säkerhet) |
+| Lösa ett problem | [Felsökning](Felsökning) |
+| Anropa verktyget från annan kod | [API-referens](API-referens) |
+| Se begränsningar och utvecklingsområden | [Kända begränsningar och roadmap](Kända-begränsningar-och-roadmap) |
 
-# Snabbfakta
+## Viktigt före användning
 
-- Backend: Node.js + TypeScript + Express
-- Frontend: statisk HTML/CSS + bundlad klientkod
-- AI providers: Gemini (primär), OpenAI (fallback/stöd)
-- Databas: PostgreSQL (Prisma + viss raw SQL)
-- Drift lokalt: Docker Compose
+- En lokal installation kan fortfarande skicka text till en molnbaserad
+  AI-tjänst. Det är modellvalet som avgör var AI-bearbetningen sker.
+- Text som skickas för bearbetning loggas i alla driftlägen. Lagringstiden är
+  minst 30 dagar. Kvalitetskontrollen har också lagrade underlag.
+- AI-resultat och AI-granskning kan innehålla fel. Läs alltid resultatet själv.
+- API-anrop kan kosta pengar. Begränsa åtkomsten innan du delar installationen.
 
-# Källor i repo
+## Teknisk översikt
 
-- App-start: `src/server.ts`, `src/server/startup.ts`
-- Rutter: `src/routes/`
-- AI-pipeline: `src/config/ai/summarize-handler.ts`
-- Datamodell: `prisma/schema.prisma`
-- Docker: `Dockerfile`, `docker-compose.yml`
+- App: Node.js 22, TypeScript och Express.
+- Gränssnitt: webbsidor med byggd JavaScript-kod.
+- Databas: PostgreSQL och Prisma.
+- Rekommenderad startväg: Docker Compose med en app och en databas.
+- AI: flera molntjänster och lokala servrar med OpenAI-kompatibelt API.
+- Publik åtkomst: separat tunnel eller en anpassad och granskad HTTPS-proxy.
 
+Wikin beskriver medföljande kod och standardkonfiguration. Den är inte en
+certifiering av en viss servermiljö. Testa installation och återställning innan
+du använder den för viktiga data.
